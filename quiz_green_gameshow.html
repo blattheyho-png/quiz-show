@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Show</title>
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(circle at center,#0f5132,#021b10);
+    color:white;
+    text-align:center;
+}
+
+header{
+    padding:20px;
+    font-size:40px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.quiz-container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.question{
+    font-size:28px;
+    margin:20px 0;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+    border-radius:15px;
+}
+
+.image-box img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius:15px;
+    border:3px solid #3cff9c;
+}
+
+.answers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:30px;
+}
+
+.answer-btn{
+    background:linear-gradient(145deg,#0c8f5a,#035c3a);
+    border:none;
+    padding:20px;
+    font-size:20px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.answer-btn:hover{
+    transform:scale(1.05);
+    background:linear-gradient(145deg,#11b973,#048a55);
+}
+
+.result{
+    margin-top:20px;
+    font-size:22px;
+}
+
+.next-btn{
+    margin-top:25px;
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#3cff9c;
+    color:black;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>QUIZ SHOW</header>
+
+<div class="quiz-container">
+
+<div class="question" id="question">
+Welche Farbe hat der Himmel?
+</div>
+
+<div class="image-box">
+<img id="questionImage" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Blue_sky.jpg/640px-Blue_sky.jpg">
+</div>
+
+<div class="answers">
+<button class="answer-btn" onclick="checkAnswer('A')">Blau</button>
+<button class="answer-btn" onclick="checkAnswer('B')">Rot</button>
+<button class="answer-btn" onclick="checkAnswer('C')">Gelb</button>
+<button class="answer-btn" onclick="checkAnswer('D')">Grün</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<button class="next-btn" onclick="nextQuestion()">Nächste Frage</button>
+
+</div>
+
+<script>
+
+let current = 0;
+
+const quiz = [
+{
+question: "Welche Farbe hat der Himmel?",
+image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Blue_sky.jpg/640px-Blue_sky.jpg",
+correct: "A",
+answers: ["Blau","Rot","Gelb","Grün"]
+},
+{
+question: "Wie viele Beine hat eine Katze?",
+image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/81_INF_DIV_SSI.jpg/640px-81_INF_DIV_SSI.jpg",
+correct: "B",
+answers: ["2","4","6","8"]
+}
+];
+
+function checkAnswer(choice){
+
+if(choice === quiz[current].correct){
+    document.getElementById("result").innerText = "✅ Richtig!";
+}else{
+    document.getElementById("result").innerText = "❌ Falsch!";
+}
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current >= quiz.length){
+    document.getElementById("question").innerText = "Quiz beendet!";
+    document.getElementById("result").innerText = "";
+    return;
+}
+
+let q = quiz[current];
+
+
+document.getElementById("question").innerText = q.question;
+
+document.getElementById("questionImage").src = q.image;
+
+let buttons = document.querySelectorAll(".answer-btn");
+
+buttons[0].innerText = q.answers[0];
+buttons[1].innerText = q.answers[1];
+buttons[2].innerText = q.answers[2];
+buttons[3].innerText = q.answers[3];
+
+document.getElementById("result").innerText = "";
+
+}
+
+</script>
+
+</body>
+</html>
